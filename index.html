@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tracker No HP</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Tracker No HP</h1>
+      <p class="subtitle">Simpan data nomor HP, alamat, GPS, dan biodata.</p>
+
+      <section class="card">
+        <form id="trackerForm" novalidate>
+          <div class="grid">
+            <label>
+              Nomor HP *
+              <input type="tel" id="phoneNumber" placeholder="Contoh: 081234567890" required />
+            </label>
+
+            <label>
+              Nama Lengkap *
+              <input type="text" id="fullName" placeholder="Nama lengkap" required />
+            </label>
+
+            <label class="full-width">
+              Alamat *
+              <textarea id="address" rows="3" placeholder="Alamat lengkap" required></textarea>
+            </label>
+
+            <label>
+              Latitude *
+              <input type="text" id="latitude" placeholder="-6.200000" required />
+            </label>
+
+            <label>
+              Longitude *
+              <input type="text" id="longitude" placeholder="106.816666" required />
+            </label>
+
+            <label class="full-width">
+              Biodata
+              <textarea id="bio" rows="4" placeholder="Informasi biodata singkat"></textarea>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="gpsButton" class="secondary">Ambil Lokasi Saat Ini</button>
+            <button type="submit">Simpan Data</button>
+          </div>
+
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Daftar Data</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No HP</th>
+                <th>Nama</th>
+                <th>Alamat</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Biodata</th>
+                <th>Dibuat</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dataBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
